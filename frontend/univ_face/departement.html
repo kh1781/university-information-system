@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if department %}{{ department.name }}{% else %}Départements{% endif %} - UMBB</title>
+    <link rel="stylesheet" href="/static/univ_face/css/style.css">
+    <link rel="stylesheet" href="/static/univ_face/css/departement.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/static/images/logo.jpg" alt="Logo UMBB">
+        </div>
+        <div class="university-name">
+            <h1>Université M'Hamed Bougara de Boumerdès</h1>
+            <p>UMBB - Université publique d'enseignement supérieur</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/departments" class="active">Départements</a></li>
+            <li><a href="/news">Actualités</a></li>
+        </ul>
+    </nav>
+
+    <main>
+    {% if department %}
+        <section class="departments-banner">
+            <h2>{{ department.name }}</h2>
+            <p>Informations détaillées et annonces du département</p>
+        </section>
+
+        <section class="departments-page">
+            <div class="detail-container">
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <div class="department-photo" style="background-image: url('/static/image/departement_{{ department.id }}.jpg');"></div>
+                        <h3>Présentation du département</h3>
+                    </div>
+                    <p class="detail-text">
+                        {{ department.long_description or department.description }}
+                    </p>
+                </div>
+                <div class="detail-info">
+                    <div class="detail-card">
+                        <h3>Localisation</h3>
+                        <p class="detail-text">{{ department.location or 'Non renseignée' }}</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3>Téléphone</h3>
+                        <p class="detail-text">{{ department.phone or 'Non renseigné' }}</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <h3>Annonces du département</h3>
+                    {% if department_news %}
+                        {% for item in department_news %}
+                            <article class="dept-news-item">
+                                <p class="dept-news-date">
+                                    {{ item.published_at.strftime('%d/%m/%Y') }}
+                                </p>
+                                <h4>{{ item.title }}</h4>
+                                <p class="dept-news-summary">{{ item.summary }}</p>
+                                <p class="dept-news-content">{{ item.content }}</p>
+                            </article>
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-department">Aucune annonce publiée pour ce département.</p>
+                    {% endif %}
+                </div>
+                <div class="back-button">
+                    <a href="/departments" class="btn btn-outline">&larr; Retour aux départements</a>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        <section class="departments-banner">
+            <h2>Nos départements</h2>
+            <p>Découvrez les départements de l'Université M'Hamed Bougara de Boumerdès.</p>
+        </section>
+        <section class="departments-page">
+            {% if departments %}
+                <div class="departments-grid">
+                    {% for dept in departments %}
+                        <article class="department-card">
+                            <div class="department-photo" style="background-image: url('/static/image/departement_{{ dept.id }}.jpg');"></div>
+                            <h3>{{ dept.name }}</h3>
+                            <p>{{ dept.description }}</p>
+                            <a href="/departments/{{ dept.id }}" class="btn">Voir plus</a>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-department">Aucun département enregistré pour le moment.</p>
+            {% endif %}
+        </section>
+    {% endif %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Université M'Hamed Bougara de Boumerdès. Tous droits réservés.</p>
+        <p>Site universitaire - UMBB</p>
+    </footer>
+
+</body>
+</html>

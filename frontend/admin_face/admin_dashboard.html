@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord | Administration UMBB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_face/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-brand">
+                <img src="{{ url_for('static', filename='univ_face/images/logo.jpg') }}" alt="Logo UMBB" class="header-logo">
+                <div class="header-text">
+                    <h1>UMBB Administration</h1>
+                    <p>Gestion des actualités universitaires</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="logout-button">Déconnexion</button>
+            </form>
+        </div>
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="container">
+
+        <!-- TITRE DU DASHBOARD -->
+        <div class="page-title">
+            <h1>Tableau de bord</h1>
+            <p>Gérez les actualités de l'Université M'Hamed Bougara de Boumerdès.</p>
+        </div>
+
+        <!-- FORMULAIRE D'AJOUT ET DE MODIFICATION -->
+        <section class="form-section">
+            <h2>
+                {% if edit_item %}
+                    Modifier une actualité
+                {% else %}
+                    Ajouter une actualité
+                {% endif %}
+            </h2>
+
+            <form method="POST" action="{{ url_for('admin.save') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="announcement_id" value="{{ edit_item.id if edit_item else '' }}">
+
+                <div class="form-group">
+                    <label for="title">Titre</label>
+                    <input type="text" id="title" name="title" maxlength="200" value="{{ edit_item.title if edit_item else '' }}" placeholder="Titre de l'actualité" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="summary">Résumé</label>
+                    <input type="text" id="summary" name="summary" maxlength="300" value="{{ edit_item.summary if edit_item else '' }}" placeholder="Résumé de l'actualité">
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Contenu</label>
+                    <textarea id="content" name="content" rows="6" placeholder="Contenu complet de l'actualité" required>{{ edit_item.content if edit_item else '' }}</textarea>
+                </div>
+
+                <!-- Département et Statut côte à côte -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department_id">Département</label>
+                        <select id="department_id" name="department_id" required>
+                            <option value="">Choisir un département</option>
+                            {% for department in departments %}
+                                <option value="{{ department.id }}" {% if edit_item and edit_item.department_id == department.id %}selected{% endif %}>
+                                    {{ department.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Statut</label>
+                        <select id="status" name="status" required>
+                            <option value="draft" {% if not edit_item or edit_item.status == 'draft' %}selected{% endif %}>Brouillon</option>
+                            <option value="published" {% if edit_item and edit_item.status == 'published' %}selected{% endif %}>Publié</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-button">
+                        {% if edit_item %}
+                            Enregistrer les modifications
+                        {% else %}
+                            Ajouter l'actualité
+                        {% endif %}
+                    </button>
+
+                    {% if edit_item %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="cancel-button">Annuler</a>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+
+        <!-- LISTE DES ACTUALITÉS -->
+        <section class="announcements-section">
+            <div class="section-header">
+                <h2>Liste des actualités</h2>
+                <span class="count-badge">{{ announcements|length }} actualité(s)</span>
+            </div>
+
+            {% if announcements %}
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Département</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in announcements %}
+                                <tr>
+                                    <td>{{ item.title }}</td>
+                                    <td>{{ item.department_name }}</td>
+                                    <td>
+                                        {% if item.published_at %}
+                                            {{ item.published_at.strftime('%d/%m/%Y') }}
+                                        {% else %}
+                                            Non disponible
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if item.status == 'published' %}
+                                            <span class="status published">Publié</span>
+                                        {% else %}
+                                            <span class="status draft">Brouillon</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="actions">
+                                            <a href="{{ url_for('admin.dashboard', edit=item.id) }}" class="edit-button">Modifier</a>
+                                            <form method="POST" action="{{ url_for('admin.delete') }}">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                                <input type="hidden" name="announcement_id" value="{{ item.id }}">
+                                                <button type="submit" class="delete-button">Supprimer</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-message">Aucune actualité disponible.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Université M'Hamed Bougara de Boumerdès
+    </footer>
+
+</body>
+</html>

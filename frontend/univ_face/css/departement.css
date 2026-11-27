@@ -1,0 +1,201 @@
+.departments-banner {
+    background-color: var(--primary);
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.departments-banner h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.departments-banner p {
+    font-size: 18px;
+    color: #cbd5e1;
+}
+
+.departments-page {
+    background-color: var(--bg-section);
+    padding: 60px 20px 80px 20px;
+}
+
+.departments-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.department-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent); /* Vibrant Indigo top line */
+    border-radius: 12px;
+    padding: 35px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.department-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+}
+
+.department-card h3 {
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.department-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    flex-grow: 1;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.department-card .btn {
+    padding: 10px 24px;
+    font-size: 14px;
+}
+
+.department-photo {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    background-color: #e0e7ff;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.no-department {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.detail-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--accent); /* Vibrant Indigo line */
+    border-radius: 12px;
+    padding: 35px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-card h3 {
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.detail-text {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 15px;
+}
+
+.detail-header .department-photo {
+    margin: 0;
+    width: 100px;
+    height: 100px;
+}
+
+.detail-header h3 {
+    margin-bottom: 0;
+}
+
+.detail-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.dept-news-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dept-news-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Dates Détails Département : Bigger & Gold */
+.dept-news-date {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--date-gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dept-news-item h4 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.dept-news-summary {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.dept-news-content {
+    color: var(--text-muted);
+    white-space: pre-line;
+    font-size: 15px;
+}
+
+.back-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+    .departments-grid { grid-template-columns: repeat(2, 1fr); }
+    .departments-banner h2 { font-size: 30px; }
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+    .departments-grid { grid-template-columns: 1fr; }
+    .departments-banner { padding: 40px 20px; }
+    .departments-banner h2 { font-size: 26px; }
+    .departments-page { padding: 30px 15px 50px 15px; }
+    .detail-card { padding: 24px; }
+    .detail-header { flex-direction: column; text-align: center; }
+    .detail-info { grid-template-columns: 1fr; gap: 0; }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - UMBB</title>
+    <link rel="stylesheet" href="/static/univ_face/css/style.css">
+    <link rel="stylesheet" href="/static/univ_face/css/news.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/static/univ_face/images/logo.jpg" alt="Logo UMBB">
+        </div>
+        <div class="university-name">
+            <h1>Université M'Hamed Bougara de Boumerdès</h1>
+            <p>UMBB - Université publique d'enseignement supérieur</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/departments">Départements</a></li>
+            <li><a href="/news" class="active">Actualités</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="news-banner">
+            <h2>Actualités</h2>
+            <p>Retrouvez toutes les annonces publiées par les départements de l'université.</p>
+        </section>
+
+        <section class="news-page">
+            {% if news_list %}
+                <div class="news-list">
+                    {% for item in news_list %}
+                        <article class="news-item">
+                            <div class="news-item-meta">
+                                <span class="news-item-date">
+                                    {{ item.published_at.strftime('%d/%m/%Y') }}
+                                </span>
+                                <span class="news-item-department">
+                                    {{ item.department_name }}
+                                </span>
+                            </div>
+                            <h3>{{ item.title }}</h3>
+                            <p class="news-item-summary">{{ item.summary }}</p>
+                            <p class="news-item-content">{{ item.content }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-news">Aucune actualité publiée pour le moment.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Université M'Hamed Bougara de Boumerdès. Tous droits réservés.</p>
+        <p>Site universitaire - UMBB</p>
+    </footer>
+
+</body>
+</html>
