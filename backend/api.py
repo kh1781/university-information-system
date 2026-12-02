@@ -16,7 +16,7 @@ app = Flask(
 
 
 DB_CONFIG = {
-    "host": "localhost",
+    "host": os.environ.get("DB_HOST", "localhost"),
     "port": 5432,
     "dbname": "university_umbb",
     "user": "postgres",
