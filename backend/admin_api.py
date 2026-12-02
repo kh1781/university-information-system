@@ -22,7 +22,7 @@ def connect_db():
         return psycopg2.connect(database_url)
 
     return psycopg2.connect(
-        host="localhost",
+        host=os.environ.get("DB_HOST", "localhost"),
         database="university_umbb",
         user="postgres",
         password="5432",
