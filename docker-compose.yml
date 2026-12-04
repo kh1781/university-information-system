@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: university_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '5432'
+      POSTGRES_DB: university_umb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/university.sql:/docker-entrypoint-initdb.d/init.sql
+
+  web:
+    build: .
+    container_name: university_app
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
