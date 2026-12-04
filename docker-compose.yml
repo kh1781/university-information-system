@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: '5432'
-      POSTGRES_DB: university_umb
+      POSTGRES_DB: university_umbb
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./backend/university.sql:/docker-entrypoint-initdb.d/init.sql
